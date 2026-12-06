@@ -31,7 +31,7 @@
 
     <!-- Battery optimization dialog -->
     <string name="battery_dialog_title">Battery Optimization</string>
-    <string name="battery_dialog_message">For uninterrupted background playback, turn off battery optimization for StreamPlayer: tap Open Settings, choose All apps, find StreamPlayer and select Don't optimize.</string>
+    <string name="battery_dialog_message">For uninterrupted background playback, turn off battery optimization for StreamPlayer: tap Open Settings, choose All apps, find StreamPlayer and select “Don’t optimize”.</string>
     <string name="battery_dialog_ok">Open Settings</string>
     <string name="battery_dialog_skip">Skip</string>
 
