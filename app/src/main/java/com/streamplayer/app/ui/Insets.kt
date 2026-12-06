@@ -25,7 +25,9 @@ fun Activity.applySystemBarPadding(root: View, hasActionBar: Boolean = true) {
         )
         v.setPadding(
             base[0] + bars.left,
-            base[1] + bars.top + actionBarHeight,
+            // bars.top is 0 when the system already lays the content out below
+            // the bars (before Android 15): then the action bar is not added either.
+            base[1] + if (bars.top > 0) bars.top + actionBarHeight else 0,
             base[2] + bars.right,
             base[3] + bars.bottom
         )
