@@ -10,7 +10,10 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.streamplayer.app"
+        // Google Play uses its own id (com.streamplayer.app is taken there):
+        // ./gradlew bundleRelease -PappId=com.quantumbilling.streamplayer
+        // GitHub / F-Droid builds keep com.streamplayer.app.
+        applicationId = (project.findProperty("appId") as String?) ?: "com.streamplayer.app"
         minSdk = 22
         targetSdk = 36
         versionCode = 4
