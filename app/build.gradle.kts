@@ -14,7 +14,9 @@ android {
         // ./gradlew bundleRelease -PappId=com.quantumbilling.streamplayer
         // GitHub / F-Droid builds keep com.streamplayer.app.
         applicationId = (project.findProperty("appId") as String?) ?: "com.streamplayer.app"
-        minSdk = 22
+        // Google Play builds (with -PappId) need API 24+ for Play automatic protection;
+        // GitHub / F-Droid builds keep supporting Android 5.1.
+        minSdk = if (project.hasProperty("appId")) 24 else 22
         targetSdk = 36
         versionCode = 4
         versionName = "1.1.0"
