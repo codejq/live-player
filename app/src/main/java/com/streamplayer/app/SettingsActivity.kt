@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.activity.viewModels
+import com.streamplayer.app.ui.applySystemBarPadding
 import androidx.appcompat.app.AppCompatActivity
 import com.streamplayer.app.databinding.ActivitySettingsBinding
 import com.streamplayer.app.ui.SettingsViewModel
@@ -21,6 +22,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemBarPadding(binding.root)
 
         supportActionBar?.apply {
             title = getString(R.string.settings_title)
