@@ -23,15 +23,6 @@
          would otherwise cap output at the safe-media-volume level. -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
-    <!-- Battery optimization exemption request -->
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-
-    <!-- Exact alarms — needed by RestartReceiver watchdog so it fires even in Doze mode.
-         USE_EXACT_ALARM: auto-granted for media apps on API 33+.
-         SCHEDULE_EXACT_ALARM: user-granted on API 31-32; falls back to inexact on denial. -->
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-
     <application
         android:name=".StreamPlayerApplication"
         android:allowBackup="true"

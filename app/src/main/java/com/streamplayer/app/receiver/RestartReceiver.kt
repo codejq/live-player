@@ -108,8 +108,8 @@ class RestartReceiver : BroadcastReceiver() {
         private fun setAlarm(alarm: AlarmManager, triggerAt: Long, pi: PendingIntent) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 try {
-                    // Fires exactly even in Doze; requires SCHEDULE_EXACT_ALARM on API 31+
-                    // or USE_EXACT_ALARM on API 33+. Falls back if permission not granted.
+                    // Exact on API 23-30. On API 31+ the app holds no exact-alarm
+                    // permission, so this throws and the inexact Doze-aware alarm is used.
                     alarm.setExactAndAllowWhileIdle(
                         AlarmManager.ELAPSED_REALTIME_WAKEUP, triggerAt, pi
                     )

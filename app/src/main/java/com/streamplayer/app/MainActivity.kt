@@ -153,11 +153,9 @@ class MainActivity : AppCompatActivity() {
                     .setMessage(R.string.battery_dialog_message)
                     .setPositiveButton(R.string.battery_dialog_ok) { _, _ ->
                         try {
-                            startActivity(
-                                Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                                    data = Uri.parse("package:$packageName")
-                                }
-                            )
+                            // Opens the system list of apps; the user picks StreamPlayer and
+                            // chooses "Don't optimize". Needs no special permission.
+                            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                         } catch (_: Exception) {
                             // Some devices don't support this intent; fall back to app settings
                             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {

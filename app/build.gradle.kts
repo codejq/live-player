@@ -7,14 +7,14 @@ plugins {
 
 android {
     namespace = "com.streamplayer.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.streamplayer.app"
         minSdk = 22
-        targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.2"
+        targetSdk = 36
+        versionCode = 4
+        versionName = "1.1.0"
     }
 
     // Signing config — reads from local.properties (local dev) or env vars (CI/GitHub Actions).
