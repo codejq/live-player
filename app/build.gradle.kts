@@ -18,7 +18,8 @@ android {
         // GitHub / F-Droid builds keep supporting Android 5.1.
         minSdk = if (project.hasProperty("appId")) 24 else 22
         targetSdk = 36
-        versionCode = 4
+        // CI sets VERSION_CODE (100 + run number) so every Play upload is higher.
+        versionCode = (System.getenv("VERSION_CODE") ?: "4").toInt()
         versionName = "1.1.0"
     }
 

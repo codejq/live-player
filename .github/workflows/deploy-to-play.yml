@@ -10,6 +10,14 @@ on:
       app_id:
         description: Application id (Google Play build uses com.quantumbilling.streamplayer)
         default: com.quantumbilling.streamplayer
+      publish:
+        description: Publish to Google Play production (tags always publish)
+        type: boolean
+        default: false
+
+env:
+  # Higher than every earlier Play upload (last manual one was 4).
+  VERSION_CODE_BASE: 100
 
 jobs:
   build-and-release:
@@ -60,6 +68,7 @@ jobs:
       - name: Build signed release APK and AAB
         run: |
           chmod +x gradlew
+          export VERSION_CODE=$((VERSION_CODE_BASE + ${{ github.run_number }}))
           ./gradlew :app:assembleRelease :app:bundleRelease ${{ inputs.app_id && format('-PappId={0}', inputs.app_id) || '' }}
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/piisoft.android.keystore
@@ -104,17 +113,28 @@ jobs:
             echo "configured=false" >> $GITHUB_OUTPUT
           fi
 
-      # ── 7. Upload to Google Play (Internal track) ────────────────────────────
+      # ── 7. Upload to Google Play (production) on a version tag or a manual run with publish ────────────────────────────
       #  Skipped automatically if GOOGLE_PLAY_JSON_KEY secret is not configured.
       #  Set track to 'alpha', 'beta', or 'production' when ready for wider release.
+      - name: Google Play bundle (Play application id)
+        if: steps.check_play.outputs.configured == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.publish) && inputs.app_id != 'com.quantumbilling.streamplayer'
+        run: |
+          export VERSION_CODE=$((VERSION_CODE_BASE + ${{ github.run_number }}))
+          ./gradlew :app:bundleRelease -PappId=com.quantumbilling.streamplayer
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/piisoft.android.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
       - name: Upload to Google Play
-        if: steps.check_play.outputs.configured == 'true'
+        if: steps.check_play.outputs.configured == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.publish)
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_JSON_KEY }}
           packageName: com.quantumbilling.streamplayer
           releaseFiles: app/build/outputs/bundle/release/*.aab
-          track: internal
+          track: production
           status: completed
 
       # ── 7. Clean up keystore ─────────────────────────────────────────────────
